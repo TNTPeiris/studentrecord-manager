@@ -14,6 +14,8 @@ public class Main {
          addStudent("Alice");
         addStudent("Bob");
         viewStudents();
+        deleteStudent("Alice");
+        countStudents();
 
     }
       static void viewStudents() {
@@ -26,7 +28,15 @@ public class Main {
         }
     }
 }
-
-
+static void deleteStudent(String name) {
+    if (students.remove(name)) {
+        System.out.println(name + " removed.");
+    } else {
+        System.out.println(name + " not found.");
+    }
+}
+static void countStudents() {
+    System.out.println("Total students: " + students.size());
+}
 
 }
